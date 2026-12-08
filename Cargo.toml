@@ -1,0 +1,27 @@
+[package]
+name = "weemvi3encoder"
+version = "0.1.0"
+edition = "2024"
+description = "Native Windows Media Foundation WMV3 (Windows Media Video 9) + WMAPro/WMAv2 encoder in Rust"
+license = "MIT"
+
+[[bin]]
+name = "WeeMVi3Encoder"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
